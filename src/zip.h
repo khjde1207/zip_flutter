@@ -16,6 +16,8 @@
 
 #if _WIN32
 #define ZIP_EXPORT __declspec(dllexport)
+#elif defined(ZIP_FLUTTER_SPM)
+#define ZIP_EXPORT __attribute__((visibility("default"), used))
 #else
 #define ZIP_EXPORT
 #endif

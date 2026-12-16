@@ -12,7 +12,13 @@ const String _libName = 'zip_flutter';
 
 final _dylib = () {
   if (Platform.isMacOS || Platform.isIOS) {
-    return ffi.DynamicLibrary.open('$_libName.framework/$_libName');
+    try {
+      return ffi.DynamicLibrary.open('$_libName.framework/$_libName');
+    } on ArgumentError {
+      if (!Platform.isIOS) rethrow;
+      // SwiftPM uses the hyphenated Flutter product name.
+      return ffi.DynamicLibrary.open('zip-flutter.framework/zip-flutter');
+    }
   }
   if (Platform.isAndroid || Platform.isLinux) {
     return ffi.DynamicLibrary.open('lib$_libName.so');
